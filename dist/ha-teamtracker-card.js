@@ -56,6 +56,12 @@ class TeamTrackerCard extends LitElement {
     }
     const tapToReveal = this._config.hide_spoilers && ['IN', 'POST'].includes(stateObj.state);
     const hideSpoilers = tapToReveal && !this._revealed;
+    // The language files are imported without a cache-busting version, so a
+    // browser can keep an older copy that lacks this key. Fall back to English.
+    var tapHint = t.translate("common.tapToShowScore");
+    if (tapHint.startsWith("{")) {
+      tapHint = "Tap to show score";
+    }
     var homeSide = String(this._config.home_side).toUpperCase();
 
     var logoBG = [];
@@ -499,7 +505,7 @@ if (sport.includes("hockey")) {
             <img class="team-bg" src="${logoBG[1]}" />
             <img class="opponent-bg" src="${logoBG[2]}" />
             <div class="card-content">
-              ${hideSpoilers ? html`<div class="spoiler-hint">${t.translate("common.tapToShowScore")}</div>` : ''}
+              ${hideSpoilers ? html`<div class="spoiler-hint">${tapHint}</div>` : ''}
               <div class="team">
                 <img src="${logo[1]}" />
                 <div class="name"><span class="rank">${rank[1]}</span> ${name[1]}</div>
@@ -578,7 +584,7 @@ if (sport.includes("hockey")) {
             <img class="team-bg" src="${logoBG[1]}" />
             <img class="opponent-bg" src="${logoBG[2]}" />
             <div class="card-content">
-              ${hideSpoilers ? html`<div class="spoiler-hint">${t.translate("common.tapToShowScore")}</div>` : ''}
+              ${hideSpoilers ? html`<div class="spoiler-hint">${tapHint}</div>` : ''}
               <div class="team">
                 <img src="${logo[1]}" />
                 <div class="name"><span class="rank">${rank[1]}</span> ${name[1]}</div>
